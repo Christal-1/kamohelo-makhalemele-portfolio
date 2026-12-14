@@ -9,4 +9,5 @@ out
 *.key
 *.p12
 *.credentials
+*.tsbuildinfo
 .DS_Store

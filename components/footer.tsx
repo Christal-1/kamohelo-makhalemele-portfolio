@@ -1,15 +1,15 @@
-
-import { ArrowUpRight, ArrowUp, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, ArrowUp, Mail, Download } from 'lucide-react';
 import { linkedin, email } from '@/lib/content';
 
 const footerLinks = [
-  ['Story', '#story'],
-  ['Mindset', '#mindset'],
-  ['Experience', '#experience'],
-  ['Expertise', '#expertise'],
-  ['Selected work', '#work'],
-  ['Education', '#education'],
-  ['Contact', '#contact'],
+  ['Story', '/#story'],
+  ['Mindset', '/#mindset'],
+  ['Experience', '/#experience'],
+  ['Expertise', '/#expertise'],
+  ['Selected work', '/#work'],
+  ['Education', '/#education'],
+  ['Contact', '/#contact'],
 ];
 
 export function Footer() {
@@ -43,9 +43,9 @@ export function Footer() {
           <span className="footer-eyebrow">Explore</span>
 
           {footerLinks.map(([label, href]) => (
-            <a href={href} key={href}>
+            <Link href={href} key={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -65,6 +65,15 @@ export function Footer() {
           >
             LinkedIn
             <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+
+          <a
+            href="/Kamohelo-Makhalemele-Resume.pdf"
+            download
+            aria-label="Download Kamohelo Makhalemele's résumé PDF"
+          >
+            Download résumé
+            <Download size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

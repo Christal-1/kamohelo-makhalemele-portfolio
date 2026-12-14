@@ -1,26 +1,21 @@
-
 'use client';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 const links = [
-  { label: 'Story', id: 'story' },
-  { label: 'Mindset', id: 'mindset' },
+  { label: 'About', id: 'story' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Expertise', id: 'expertise' },
+  { label: 'Skills', id: 'expertise' },
   { label: 'Work', id: 'work' },
-  { label: 'Education', id: 'education' },
 ];
 
 const sectionIds = [
   'story',
-  'mindset',
   'experience',
   'expertise',
   'work',
-  'education',
   'contact',
 ];
 
@@ -114,6 +109,18 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 801px)');
+
+    const closeAtDesktop = (event: MediaQueryListEvent | MediaQueryList) => {
+      if (event.matches) setOpen(false);
+    };
+
+    closeAtDesktop(desktopMedia);
+    desktopMedia.addEventListener('change', closeAtDesktop);
+    return () => desktopMedia.removeEventListener('change', closeAtDesktop);
+  }, []);
+
   return (
     <header className={open ? 'header header-open' : 'header'}>
       <div className="header-inner">
@@ -161,9 +168,9 @@ export function Header() {
             const isActive = activeSection === id;
 
             return (
-              <a
+              <Link
                 key={id}
-                href={`#${id}`}
+                href={`/#${id}`}
                 className={
                   isActive
                     ? 'nav-link nav-link-active'
@@ -176,13 +183,13 @@ export function Header() {
                 }}
               >
                 {label}
-              </a>
+              </Link>
             );
           })}
 
-          <a
+          <Link
             className="nav-contact"
-            href="#contact"
+            href="/#contact"
             onClick={() => {
               setActiveSection('contact');
               closeMenu();
@@ -190,6 +197,15 @@ export function Header() {
           >
             Get in touch
             <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+          <a
+            className="nav-resume"
+            href="/Kamohelo-Makhalemele-Resume.pdf"
+            download
+            aria-label="Download Kamohelo Makhalemele's résumé PDF"
+          >
+            Download résumé
+            <ArrowDown size={15} aria-hidden="true" />
           </a>
         </nav>
 

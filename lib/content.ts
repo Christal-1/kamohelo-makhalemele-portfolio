@@ -134,6 +134,17 @@ export const projects = [
       'Develop a positioning direction anchored in a clear customer benefit.',
       'Translate the position into a consistent messaging framework.'
     ],
+    caseStudy: {
+      context: 'A positioning exercise for making an established or competing offer feel more relevant to a clearly defined audience.',
+      insight: 'Brand distinction is strongest when it is rooted in an audience need that the category has not explained with enough clarity.',
+      decisions: [
+        'Separate audience needs from product features.',
+        'Map category language before choosing a differentiated territory.',
+        'Test proposed messages against relevance, credibility and commercial fit.'
+      ],
+      measures: ['Message recognition', 'Perceived relevance', 'Category difference', 'Commercial feasibility'],
+      learning: 'A useful position needs to be concise enough to guide decisions, but specific enough to remain credible across marketing and sales conversations.'
+    },
     output:
       'A proposed positioning territory, audience rationale and messaging direction. This is a conceptual framework, not a verified client engagement.',
     skills: [
@@ -162,6 +173,17 @@ export const projects = [
       'Match content and channel roles to each stage of the journey.',
       'Define useful indicators for reach, engagement and conversion.'
     ],
+    caseStudy: {
+      context: 'A planning exercise for connecting attention to a defined next step rather than treating activity across channels as the objective.',
+      insight: 'Each stage of the journey needs a different message and a different measure of usefulness.',
+      decisions: [
+        'Define awareness, consideration and action outcomes before selecting channels.',
+        'Assign one primary job to every stage of the journey.',
+        'Use content sequencing to build relevance instead of repeating the same message.'
+      ],
+      measures: ['Qualified reach', 'Content engagement', 'Consideration actions', 'Conversion progression'],
+      learning: 'Channel selection becomes more focused when it follows the audience question being answered at each stage.'
+    },
     output:
       'A proposed customer journey, channel logic and measurement framework. No live campaign execution or performance results have been supplied.',
     skills: [
@@ -190,6 +212,17 @@ export const projects = [
       'Choose indicators that connect activity to an outcome.',
       'Present findings in a way that supports a clear next action.'
     ],
+    caseStudy: {
+      context: 'A decision-support exercise for avoiding data overload and identifying the information that can support a practical commercial question.',
+      insight: 'Useful reporting begins with the decision to be made, not with the data that happens to be available.',
+      decisions: [
+        'Define the decision and stakeholder before choosing indicators.',
+        'Separate descriptive measures from signals that can prompt action.',
+        'Frame findings with an explanation of what changed and what the team could do next.'
+      ],
+      measures: ['Decision relevance', 'Signal quality', 'Response time', 'Action taken'],
+      learning: 'An insight is only useful when the audience can understand the implication and distinguish it from a neutral observation.'
+    },
     output:
       'A proposed KPI and insight framework. No verified dataset, dashboard or measured business outcome has been supplied.',
     skills: [

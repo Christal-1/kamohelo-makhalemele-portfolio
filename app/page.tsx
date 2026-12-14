@@ -21,6 +21,7 @@ import {
   mindset,
   projects
 } from '@/lib/content';
+import { ContactForm } from '@/components/contact-form';
 
 export default function Home() {
   return (
@@ -40,18 +41,16 @@ export default function Home() {
             <p className="hero-name">Kamohelo<br />Makhalemele</p>
 
             <h1>
-              Marketing
+              Turn customer insight
               <br />
-              <em>perspective that</em>
+              <em>into clear</em>
               <br />
-              <span>
-                creates value.
-              </span>
+              <span>brand opportunities.</span>
             </h1>
 
             <p className="hero-lede">
-              A marketing-oriented commercial professional connecting customer
-              understanding, product strategy and commercial opportunity.
+              I connect customer understanding, product value and commercial
+              reality to help brands make a more relevant choice.
             </p>
 
             <div className="hero-actions">
@@ -67,6 +66,15 @@ export default function Home() {
                 aria-label="Connect with Kamohelo on LinkedIn (opens in a new tab)"
               >
                 Connect on LinkedIn <ArrowUpRight size={16} />
+              </a>
+
+              <a
+                className="text-button hero-resume-link"
+                href="/Kamohelo-Makhalemele-Resume.pdf"
+                download
+                aria-label="Download Kamohelo Makhalemele's résumé PDF"
+              >
+                Download résumé <ArrowDown size={16} />
               </a>
             </div>
           </div>
@@ -132,7 +140,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto-section section-pad" id="story">
+      <section className="manifesto-section section-pad" id="story" data-reveal>
         <div className="section-kicker">
           01 / THE BRAND STORY <span>WHO I AM</span>
         </div>
@@ -193,7 +201,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mindset-section section-pad" id="mindset">
+      <section className="mindset-section section-pad" id="mindset" data-reveal>
         <div className="section-kicker">
           02 / MARKETING MINDSET <span>HOW I THINK</span>
         </div>
@@ -217,6 +225,7 @@ export default function Home() {
             <article
               className={`mindset-card mindset-${i + 1}`}
               key={m.number}
+              data-reveal
             >
               <div className="mindset-top">
                 <span>{m.number} / 04</span>
@@ -246,6 +255,7 @@ export default function Home() {
       <section
         className="experience-section section-pad experience-new"
         id="experience"
+        data-reveal
       >
         <div className="section-kicker">
           03 / PROFESSIONAL EXPERIENCE <span>WHERE I’VE LEARNED</span>
@@ -314,6 +324,7 @@ export default function Home() {
       <section
         className="expertise-section section-pad expertise-new"
         id="expertise"
+        data-reveal
       >
         <div className="section-kicker">
           04 / SKILLS & EXPERTISE <span>WHAT I BRING</span>
@@ -345,7 +356,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="work-section section-pad work-new" id="work">
+      <section className="work-section section-pad work-new"       id="work"
+      data-reveal>
         <div className="section-kicker">
           05 / SELECTED THINKING <span>IDEAS IN PROGRESS</span>
         </div>
@@ -369,6 +381,7 @@ export default function Home() {
             <article
               className={`project-card project-${i + 1}`}
               key={p.slug}
+              data-reveal
             >
               <div className={`project-art project-art-${i + 1}`}>
                 <div className="art-top">
@@ -380,35 +393,44 @@ export default function Home() {
 
                 {i === 0 ? (
                   <div className="art-brand">
-                    <span>WHO</span>
-                    <b>
-                      ARE
-                      <br />
-                      YOU?
-                    </b>
-                    <i>POSITION / PERCEPTION</i>
+                    <div className="art-brand-map">
+                      <span>CLEAR</span>
+                      <i />
+                      <b>POSITION</b>
+                      <i />
+                      <span>RELEVANT</span>
+                    </div>
+                    <div className="art-brand-promise">
+                      <span>Audience</span>
+                      <strong>Needs</strong>
+                      <span>Benefit</span>
+                    </div>
                   </div>
                 ) : i === 1 ? (
                   <div className="art-journey">
-                    <b>DISCOVER</b>
-                    <i>↓</i>
-                    <b>CONSIDER</b>
-                    <i>↓</i>
-                    <b>CHOOSE</b>
+                    <div className="journey-stage">
+                      <span>01</span><b>Discover</b><i>Attention</i>
+                    </div>
+                    <i className="journey-arrow">→</i>
+                    <div className="journey-stage">
+                      <span>02</span><b>Consider</b><i>Relevance</i>
+                    </div>
+                    <i className="journey-arrow">→</i>
+                    <div className="journey-stage">
+                      <span>03</span><b>Choose</b><i>Action</i>
+                    </div>
                   </div>
                 ) : (
                   <div className="art-data">
-                    <span>DATA → DECISION</span>
-                    <div>
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
+                    <div className="art-data-heading">
+                      <span>Insight board</span>
+                      <b>DATA → DECISION</b>
                     </div>
-                    <b>FIND THE SIGNAL.</b>
+                    <div className="art-data-grid">
+                      <div><span>Signal</span><strong>01</strong></div>
+                      <div><span>Pattern</span><strong>02</strong></div>
+                      <div><span>Action</span><strong>03</strong></div>
+                    </div>
                   </div>
                 )}
 
@@ -520,7 +542,6 @@ export default function Home() {
 
           <div className="contact-aside">
             <span className="contact-symbol">KM.</span>
-
             <strong>
               MARKETING THINKING.
               <br />
@@ -528,11 +549,10 @@ export default function Home() {
               <br />
               ROOM TO GROW.
             </strong>
-
+            <ContactForm />
             <a href={`mailto:${email}`}>
               {email} <Mail size={15} />
             </a>
-
             <a
               href={linkedin}
               target="_blank"
